@@ -1,8 +1,18 @@
 # 🐾 PetAjuda (Zoonoses Info-Chat)
 
+![Java 21](https://img.shields.io/badge/Java_21-047857?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-10B981?style=for-the-badge&logo=springboot&logoColor=white)
+![React](https://img.shields.io/badge/React-047857?style=for-the-badge&logo=react&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![AWS EC2 & RDS](https://img.shields.io/badge/AWS_EC2_%26_RDS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![Google Gemini AI](https://img.shields.io/badge/Gemini_AI-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+
 🚀 **Status:** Em Produção | 🔗 **Acesse agora:** [www.petajuda.tech](https://www.petajuda.tech/)
 
-O **PetAjuda** é uma plataforma inteligente e Fullstack desenvolvida como projeto de extensão universitária do curso de Análise e Desenvolvimento de Sistemas (ADS). O objetivo é promover a conscientização sobre o bem-estar animal, a posse responsável e a prevenção de zoonoses em João Pessoa (PB), oferecendo um assistente virtual baseado em Inteligência Artificial para responder às dúvidas da população em tempo real.
+**🇧🇷 PT:** O **PetAjuda** é uma plataforma inteligente e Fullstack desenvolvida como projeto de extensão universitária do curso de Análise e Desenvolvimento de Sistemas (ADS). O objetivo é promover a conscientização sobre o bem-estar animal, a posse responsável e a prevenção de zoonoses em João Pessoa (PB), oferecendo um assistente virtual baseado em Inteligência Artificial para responder às dúvidas da população em tempo real.
+
+**🇺🇸 EN:** **PetAjuda** is a production-ready fullstack platform and AI-powered chatbot built with Java 21, Spring Boot, React, and MySQL, integrating Google Gemini to guide citizens in João Pessoa (Brazil) on animal welfare, vaccination, and zoonosis prevention. Deployed on AWS (EC2 & RDS) and Vercel.
 
 ---
 
@@ -73,6 +83,28 @@ petajuda-fullstack/
 Para garantir a máxima estabilidade, este projeto utiliza uma **integração nativa via protocolo HTTP (REST)** com o Google Gemini 2.5 Flash. A comunicação com a IA é feita construindo os *payloads* JSON manualmente, permitindo controle rigoroso sobre a Engenharia de Prompt para manter o assistente dentro do contexto especializado do Centro de Zoonoses.
 
 A aplicação adota boas práticas de segurança, como configuração centralizada de **CORS** em `CorsConfig`, proxy reverso HTTPS -> HTTP na Vercel para evitar erros de *Mixed Content*, e isolamento de credenciais através de **Variáveis de Ambiente**, permitindo transição fluida entre o ambiente local e a nuvem (AWS).
+
+---
+
+## 📡 Endpoint da API
+
+| Método | Rota | Descrição |
+| :--- | :--- | :--- |
+| `POST` | `/api/chat` | Envia uma dúvida do usuário ao assistente virtual (Google Gemini) e registra a interação no banco MySQL. |
+
+**Exemplo de Requisição (`application/json`):**
+```json
+{
+  "pergunta": "Onde vacinar meu cachorro contra raiva em João Pessoa?"
+}
+```
+
+**Exemplo de Resposta (`200 OK`):**
+```json
+{
+  "resposta": "Você pode buscar atendimento no Centro de Vigilância Ambiental e Zoonoses..."
+}
+```
 
 ---
 
